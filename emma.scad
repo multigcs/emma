@@ -23,82 +23,68 @@ module rahmen() {
 
 
 
-module pfeife() {
-    translate([-7, 0, 18]) {
-        cylinder(d1=4, d2=3, h=27);
-    }
-    translate([-7, 0, 36]) {
-        cylinder(d=5, h=1.6);
-    }
-    translate([-7, 0, 40]) {
-        cylinder(d=5, h=1.2);
-    }
-    translate([-7, 0, 44]) {
-        cylinder(d1=5, d2=0.5, h=4);
-    }
-}
 
 module kessel() {
     translate([0, 0, 0]) {
         rotate([0, -90, 0]) {
-            cylinder(d=49, h=70);
+            cylinder(d=67, h=98);
         }
     }
     translate([0, 0, 0]) {
         rotate([0, -90, 0]) {
-            cylinder(d=51, h=7);
+            cylinder(d=71, h=10);
         }
     }
-    translate([-15, 0, 0]) {
+    translate([-21, 0, 0]) {
         rotate([0, -90, 0]) {
-            cylinder(d=51, h=7);
+            cylinder(d=71, h=10);
         }
     }
-    translate([-49, 0, 0]) {
+    translate([-69, 0, 0]) {
         rotate([0, -90, 0]) {
-            cylinder(d=51, h=7);
+            cylinder(d=71, h=10);
         }
     }
-    translate([-65, 0, 0]) {
+    translate([-91, 0, 0]) {
         rotate([0, -90, 0]) {
-            cylinder(d=51, h=7);
+            cylinder(d=71, h=10);
         }
     }
     // deckel-vorne
-    translate([-71, 0, 0]) {
+    translate([-99, 0, 0]) {
         rotate([0, -90, 0]) {
             cylinder(d2=2, d1=50, h=12);
         }
     }
     // mittel-turm
-    translate([-36, 0, 17]) {
-        cylinder(d1=35, d2=24, h=20);
+    translate([-50, 0, 24]) {
+        cylinder(d1=49, d2=36, h=28);
     }
-    translate([-36, 0, 38]) {
+    translate([-50, 0, 53]) {
         scale([1.0, 1.0, 0.58]) {
-            sphere(d=27);
+            sphere(d=38);
         }
     }
 }
 
 module schornstein() {
-    translate([-60.5, 0, 24]) {
-        cylinder(d=8, h=72);
+    translate([-84.5, 0, 34]) {
+        cylinder(d=11, h=101);
     }
-    translate([-60.5, 0, 37]) {
-        cylinder(d=10, h=5);
+    translate([-84.5, 0, 52]) {
+        cylinder(d=14, h=5);
     }
-    translate([-60.5, 0, 62]) {
-        cylinder(d=10, h=5);
+    translate([-84.5, 0, 87]) {
+        cylinder(d=14, h=5);
     }
-    translate([-60.5, 0, 85]) {
-        cylinder(d=10, h=5);
+    translate([-84.5, 0, 119]) {
+        cylinder(d=14, h=5);
     }
-    translate([-60.5, 0, 92]) {
-        cylinder(d1=8, d2=12, h=4);
+    translate([-84.5, 0, 129]) {
+        cylinder(d1=11, d2=17, h=7);
     }
-    translate([-60.5, 0, 28]) {
-        sphere(d=12);
+    translate([-84.5, 0, 39]) {
+        sphere(d=17);
     }
 }
 
@@ -119,20 +105,70 @@ module gelaender() {
     }
 }
 
-module kabine() {
-    translate([21, 0, -33]) {
-        cube([42, 64, 2], center=true);
-    }
-    translate([41, 0, -31]) {
-        cube([4, 64, 6], center=true);
-    }
-    translate([50, 0, -28.4]) {
+module kabine_vorne() {
+    translate([2, 0, -20]) {
         rotate([0, -5, 0]) {
-            cube([15, 64, 2], center=true);
+            cube([2, 87, 50], center=true);
         }
     }
-    translate([56.5, 0, -11]) {
-        cube([2, 64, 34], center=true);
+
+    translate([-5.1, 0, 61.7]) {
+        rotate([0, -5, 0]) {
+            cube([2, 87, 10], center=true);
+        }
+    }
+
+}
+
+module kabine_seite() {
+    translate([3, -44, 10]) {
+        rotate([0, -5, 0]) {
+            cube([9, 2, 115], center=true);
+        }
+    }
+    translate([56, -44, 10]) {
+        rotate([0, 3.6, 0]) {
+            cube([9, 2, 115], center=true);
+        }
+    }
+    translate([30, -44, -22]) {
+        cube([50, 2, 50], center=true);
+    }
+
+    translate([68, -44, -16]) {
+        cube([24, 2, 48], center=true);
+    }
+}
+
+module kabine() {
+    translate([29, 0, -46]) {
+        cube([59, 90, 2], center=true);
+    }
+    translate([57, 0, -43]) {
+        cube([4, 90, 6], center=true);
+    }
+    translate([70, 0, -40]) {
+        rotate([0, -5, 0]) {
+            cube([21, 90, 2], center=true);
+        }
+    }
+    translate([80, 0, -15]) {
+        cube([2, 90, 48], center=true);
+    }
+}
+
+module pfeife() {
+    translate([-14, 0, 24]) {
+        cylinder(d1=6, d2=4, h=38);
+    }
+    translate([-14, 0, 51]) {
+        cylinder(d=7, h=2);
+    }
+    translate([-14, 0, 56]) {
+        cylinder(d=7, h=2);
+    }
+    translate([-14, 0, 61]) {
+        cylinder(d1=7, d2=1, h=6);
     }
 }
 
@@ -144,26 +180,41 @@ module locomotive() {
         }
         scale([1.4, 1.4, 1.4]) {
             rahmen();
-            kessel();
-            schornstein();
-            kabine();
             gelaender();
             mirror([0, 1, 0]) {
                 gelaender();
             }
-            pfeife();
-
-
-            translate([-13, -4, 28])
-            rotate([90, 0, -90])
-            scale([75, 75, 75]) {
-        //        import("scan.stl");
-            }
-
         }
+
+
+        kabine();
+        schornstein();
+        kessel();
+        kabine_vorne();
+        kabine_seite();
+        mirror([0, 1, 0]) {
+            kabine_seite();
+        }
+        
+pfeife();
+
+
+        translate([56.5, 0, 22]) {
+            cube([10, 10, 75], center=true);
+        }
+
+
     }
 }
 
 locomotive();
 
 
+
+        scale([1.4, 1.4, 1.4]) {
+            translate([-13, -4, 28])
+            rotate([90, 0, -90])
+            scale([75, 75, 75]) {
+//                import("scan.stl");
+            }
+        }
