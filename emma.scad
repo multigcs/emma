@@ -4,6 +4,7 @@ include <playmo.scad>
 
 
 module rahmen() {
+  scale([1.4, 1.4, 1.4]) {
     translate([-68, 0, -15]) {
         cube([3, 66, 24], center=true);
     }
@@ -19,6 +20,7 @@ module rahmen() {
     translate([-70/2, 0, -32]) {
         cube([70, 45, 11], center=true);
     }
+  }
 }
 
 
@@ -89,6 +91,7 @@ module schornstein() {
 }
 
 module gelaender() {
+  scale([1.4, 1.4, 1.4]) {
     translate([-62.5, -30, -3]) {
         cylinder(d=3, h=11.5);
     }
@@ -103,6 +106,7 @@ module gelaender() {
             cylinder(d=2, h=69);
         }
     }
+  }
 }
 
 module kabine_vorne() {
@@ -178,14 +182,12 @@ module locomotive() {
         translate([-12, 0, -37]) {
             antrieb();
         }
-        scale([1.4, 1.4, 1.4]) {
-            rahmen();
-            gelaender();
-            mirror([0, 1, 0]) {
-                gelaender();
-            }
-        }
 
+        rahmen();
+        gelaender();
+        mirror([0, 1, 0]) {
+            gelaender();
+        }
 
         kabine();
         schornstein();
